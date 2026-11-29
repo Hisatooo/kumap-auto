@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { POSTS_DIR, SEEN_FILE } from "./config.js";
-import { availableCoverStyles, photoReuseError, renderSlides } from "./render.js";
+import { availableCoverStyles, photoReuseError, pickCoverStyle, renderSlides } from "./render.js";
 import { PostSchema } from "./schema.js";
 import { buildCaption, writeSite } from "./site.js";
 
@@ -47,7 +47,9 @@ async function main() {
   await assertNewPhoto(loaded.cover.photo, postIds);
   const postCount = postIds.length;
   const styles = availableCoverStyles(loaded);
-  const style = loaded.cover.style ?? styles[postCount % styles.length];
+  const lastId = [...postIds].sort().at(-1);
+  const lastStyle = lastId && JSON.parse(await readFile(`${POSTS_DIR}/${lastId}/post.json`, "utf8")).cover.style;
+  const style = loaded.cover.style ?? pickCoverStyle(styles, postCount, lastStyle);
   const post = { ...loaded, cover: { ...loaded.cover, style } };
   const postId = jstStamp();
   const dir = `${POSTS_DIR}/${postId}`;

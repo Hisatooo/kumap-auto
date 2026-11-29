@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PostSchema } from "./schema.js";
 import { buildCaption, buildSiteHtml } from "./site.js";
-import { LEGACY_PHOTOS, availableCoverStyles, buildSlidesHtml, photoReuseError } from "./render.js";
+import { LEGACY_PHOTOS, availableCoverStyles, buildSlidesHtml, photoReuseError, pickCoverStyle } from "./render.js";
 import { makeZip } from "./zip.js";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -98,4 +98,11 @@ test("makeZip writes a zip that unzip accepts, with every file intact", async ()
   writeFileSync(path, Buffer.from(await makeZip(files).arrayBuffer()));
   assert.match(execFileSync("unzip", ["-t", path], { encoding: "utf8" }), /No errors detected/);
   assert.equal(execFileSync("unzip", ["-p", path, "kumap-2.jpg"], { encoding: "utf8" }), "second slide");
+});
+
+test("pickCoverStyle never repeats the previous post's cover", () => {
+  // 11/25 と 11/29 がどちらも v09 になった再現：順番の位置が前回と同じ表紙を指す
+  assert.equal(pickCoverStyle(["v01", "v09"], 1, "v09"), "v01");
+  assert.equal(pickCoverStyle(["v01", "v02", "v03"], 0, "v02"), "v01");
+  assert.equal(pickCoverStyle(["v01", "v02"], 0, undefined), "v01");
 });

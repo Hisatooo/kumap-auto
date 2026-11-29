@@ -218,6 +218,20 @@ export function availableCoverStyles(post) {
   });
 }
 
+/**
+ * Rotate through the available covers, but never reuse the previous post's cover
+ * (the available list changes per post, so plain rotation could land on the same one).
+ * @param {string[]} styles availableCoverStyles(post)
+ * @param {number} postCount number of earlier posts
+ * @param {string | undefined} lastStyle cover.style of the previous post
+ * @returns {string}
+ */
+export function pickCoverStyle(styles, postCount, lastStyle) {
+  const start = postCount % styles.length;
+  const rotated = [...styles.slice(start), ...styles.slice(0, start)];
+  return rotated.find((s) => s !== lastStyle) ?? rotated[0];
+}
+
 // Every post gets its own photo (post.cover.photo → assets/photos/<photo>.jpg); build.js refuses repeats.
 // These four were used on covers before posts recorded cover.photo, so they count as used.
 export const LEGACY_PHOTOS = ["goko", "library", "castle", "tram"];
