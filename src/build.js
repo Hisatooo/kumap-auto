@@ -2,11 +2,12 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { POSTS_DIR, SEEN_FILE } from "./config.js";
-import { availableCoverStyles, photoReuseError, pickCoverStyle, renderSlides } from "./render.js";
+import { photoReuseError, renderSlides } from "./render.js";
 import { PostSchema } from "./schema.js";
 import { buildCaption, writeSite } from "./site.js";
 
 const POST_FILE = "work/post.json";
+const COVER_FILE = "work/cover.html";
 const CANDIDATES_FILE = "work/candidates.json";
 
 function jstStamp(now = new Date()) {
@@ -29,6 +30,19 @@ async function loadPost() {
 
 const POST_ID = /^\d{8}-\d{4}$/;
 
+// The cover is designed fresh for every post (EDITING.md「表紙デザイン」); a leftover or copied cover.html is refused.
+async function loadNewCover(postIds) {
+  if (!existsSync(COVER_FILE)) throw new Error(`${COVER_FILE} がありません。今回の投稿用の表紙を作ってください`);
+  const html = await readFile(COVER_FILE, "utf8");
+  for (const id of postIds) {
+    const file = `${POSTS_DIR}/${id}/cover.html`;
+    if (existsSync(file) && (await readFile(file, "utf8")) === html) {
+      throw new Error(`${COVER_FILE} は投稿 ${id} の表紙と同じです。今回用に新しく作ってください`);
+    }
+  }
+  return html;
+}
+
 async function assertNewPhoto(photo, postIds) {
   if (!existsSync(`assets/photos/${photo}.jpg`)) {
     throw new Error(`assets/photos/${photo}.jpg がありません。今回の投稿用の写真を置いてください`);
@@ -41,22 +55,19 @@ async function assertNewPhoto(photo, postIds) {
 }
 
 async function main() {
-  const loaded = await loadPost();
+  const post = await loadPost();
   // ponytail: count post folders only — posts/.DS_Store used to inflate the VOL number.
   const postIds = (await readdir(POSTS_DIR).catch(() => [])).filter((d) => POST_ID.test(d));
-  await assertNewPhoto(loaded.cover.photo, postIds);
+  await assertNewPhoto(post.cover.photo, postIds);
   const postCount = postIds.length;
-  const styles = availableCoverStyles(loaded);
-  const lastId = [...postIds].sort().at(-1);
-  const lastStyle = lastId && JSON.parse(await readFile(`${POSTS_DIR}/${lastId}/post.json`, "utf8")).cover.style;
-  const style = loaded.cover.style ?? pickCoverStyle(styles, postCount, lastStyle);
-  const post = { ...loaded, cover: { ...loaded.cover, style } };
+  const coverHtml = await loadNewCover(postIds);
   const postId = jstStamp();
   const dir = `${POSTS_DIR}/${postId}`;
   await mkdir(dir, { recursive: true });
 
   const date = `${postId.slice(0, 4)}.${postId.slice(4, 6)}.${postId.slice(6, 8)}`;
-  const images = await renderSlides(post, dir, { date, vol: postCount + 1 });
+  const images = await renderSlides(post, dir, { coverHtml, date, vol: postCount + 1 });
+  await writeFile(`${dir}/cover.html`, coverHtml);
   await writeFile(`${dir}/post.json`, JSON.stringify(post, null, 2) + "\n");
   await writeFile(`${dir}/caption.txt`, buildCaption(post) + "\n");
 
