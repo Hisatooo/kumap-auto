@@ -1,0 +1,35 @@
+<style>
+.sheet { left:72px; top:770px; width:560px; height:440px; background:#fffdf8; border:3px solid var(--ink); transform:rotate(-3deg); box-shadow:10px 10px 0 var(--sand); padding:34px 40px; }
+.sheet h3 { font-weight:900; font-size:30px; border-bottom:3px double var(--ink); padding-bottom:14px; margin-bottom:26px; }
+.sheet .item { display:flex; align-items:center; gap:20px; font-weight:700; font-size:28px; margin-bottom:28px; }
+.sheet .box2 { width:44px; height:44px; border:3px solid var(--ink); position:relative; flex:none; }
+.sheet .box2::after { content:"✓"; position:absolute; left:2px; top:-22px; color:var(--red); font-size:58px; font-weight:900; }
+.sheet .line { height:2px; background:var(--sand); margin:18px 0; }
+.stamp { left:600px; top:760px; width:380px; height:380px; border-radius:50%; border:10px solid var(--red); color:var(--red); transform:rotate(9deg); display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(243,238,228,.85); }
+.stamp .t { font-weight:900; font-size:40px; letter-spacing:.3em; padding-left:.3em; border-bottom:4px solid var(--red); padding-bottom:6px; }
+.stamp .d { font-family:Arial,sans-serif; font-weight:900; font-size:120px; line-height:1.05; letter-spacing:-.03em; }
+.stamp .w { font-family:Arial,sans-serif; font-weight:700; font-size:34px; letter-spacing:.08em; }
+</style>
+<div class="abs" style="left:0;top:0;width:1080px;height:14px;background:var(--red)"></div>
+<div class="abs icon" style="left:72px;top:60px;width:76px;height:76px;background-image:url({{asset:icon.png}});border-color:transparent"></div>
+<div class="abs logo" style="left:166px;top:70px;font-size:40px">クマップ</div>
+<div class="abs label" style="right:72px;top:66px;background:var(--ink);color:var(--bg);padding:12px 24px;font-size:26px">{{VOL}}</div>
+
+<div class="abs" style="left:72px;top:212px"><span class="chip red">MONEY お金</span><span class="chip">締切あり</span></div>
+<div class="abs fit title" style="left:72px;top:300px;width:936px;height:330px;font-size:136px;line-height:1.18">地震特別枠の<br><span class="hl">授業料免除</span></div>
+<div class="abs fit" style="left:72px;top:650px;width:936px;height:56px;font-size:32px;font-weight:700">締切は12月11日（金）17時。対象と出すものをまとめました</div>
+
+<div class="abs sheet">
+  <h3>R8年度後期分 申請チェック</h3>
+  <div class="item"><span class="box2"></span>免除申請書</div>
+  <div class="item"><span class="box2"></span>罹災証明書のコピー</div>
+  <div class="line"></div>
+  <div style="font-size:22px;font-weight:700;color:#555">提出：学生生活課 経済支援担当</div>
+</div>
+<div class="abs stamp">
+  <div class="t">締切</div>
+  <div class="d">12/11</div>
+  <div class="w">FRI 17:00</div>
+</div>
+
+<div class="abs footer"><span>@kumap_info</span><span style="color:var(--gold)">SWIPE →</span></div>
