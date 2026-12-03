@@ -1,0 +1,31 @@
+<style>
+.band { left:0; top:0; width:1080px; height:700px; background:var(--green); }
+.year { font-family:Arial,sans-serif; font-weight:900; color:var(--gold); }
+.tl { left:120px; top:800px; width:880px; height:430px; }
+.tl .rail { position:absolute; left:20px; top:10px; bottom:10px; width:6px; background:var(--red); }
+.tl .ev { position:absolute; left:0; display:flex; align-items:center; gap:34px; }
+.tl .dot { width:46px; height:46px; border-radius:50%; background:var(--bg); border:6px solid var(--red); flex:none; }
+.tl .y { font-family:Arial,sans-serif; font-weight:900; font-size:52px; width:150px; color:var(--ink); }
+.tl .t { font-weight:900; font-size:34px; color:var(--ink); }
+.tl .ev.now .dot { background:var(--red); }
+.tl .ev.now .t { background:var(--gold); padding:2px 14px; }
+</style>
+<div class="abs band"></div>
+<div class="abs icon" style="left:72px;top:60px;width:76px;height:76px;background-image:url({{asset:icon.png}});border-color:transparent"></div>
+<div class="abs logo" style="left:166px;top:70px;font-size:40px;color:var(--bg)">クマップ</div>
+<div class="abs label" style="right:72px;top:66px;border:3px solid var(--gold);color:var(--gold);padding:10px 22px;font-size:26px">{{VOL}}</div>
+
+<div class="abs" style="left:72px;top:200px"><span class="chip" style="background:var(--gold);border-color:var(--gold);color:var(--ink)">TRIVIA 豆知識</span><span class="chip" style="border-color:var(--bg);color:var(--bg)">黒髪キャンパス</span></div>
+<div class="abs fit" style="left:72px;top:290px;width:936px;height:300px;font-size:128px;line-height:1.16;font-weight:900;color:var(--bg)">漱石が教えた<br><span style="color:var(--peach)">赤レンガ校舎</span></div>
+<div class="abs fit" style="left:72px;top:608px;width:936px;height:52px;font-size:31px;font-weight:700;color:var(--bg)">五高記念館のはじまりと、いま開催中の漱石展をまとめました</div>
+
+<div class="abs label" style="left:72px;top:735px;font-size:26px;color:var(--red);letter-spacing:.2em">TIMELINE</div>
+<div class="abs tl">
+  <div class="rail"></div>
+  <div class="ev" style="top:0"><span class="dot"></span><span class="y">1889</span><span class="t">第五高等中学校の本館が完成</span></div>
+  <div class="ev" style="top:105px"><span class="dot"></span><span class="y">1891</span><span class="t">ハーン（小泉八雲）が着任</span></div>
+  <div class="ev" style="top:210px"><span class="dot"></span><span class="y">1896</span><span class="t">夏目漱石が英語教師に</span></div>
+  <div class="ev now" style="top:315px"><span class="dot"></span><span class="y">2026</span><span class="t">来熊130年・漱石展 開催中</span></div>
+</div>
+
+<div class="abs footer"><span>@kumap_info</span><span style="color:var(--gold)">SWIPE →</span></div>
