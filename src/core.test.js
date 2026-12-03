@@ -98,3 +98,9 @@ test("makeZip writes a zip that unzip accepts, with every file intact", async ()
   assert.equal(execFileSync("unzip", ["-p", path, "kumap-2.jpg"], { encoding: "utf8" }), "second slide");
 });
 
+
+test("schema accepts the TRIVIA and FOOD categories for non-news posts", () => {
+  for (const category of ["TRIVIA", "FOOD"]) {
+    assert.equal(PostSchema.parse({ ...samplePost, category }).category, category);
+  }
+});

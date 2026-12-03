@@ -8,6 +8,8 @@ export const CATEGORIES = {
   EVENT: "イベント",
   CAMPUS: "キャンパス",
   STUDY: "学び",
+  TRIVIA: "豆知識",
+  FOOD: "グルメ",
 };
 
 const PointSlide = z.object({
