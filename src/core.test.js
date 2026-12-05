@@ -81,6 +81,16 @@ test("the cover is the post's own HTML with VOL/DATE/PAGE/asset tokens filled", 
   assert.throws(() => fillCover("{{asset:nope.png}}", { vol: 1, date: "", page: 1, total: 2 }), /assets\/nope\.png がありません/);
 });
 
+test("{{PHOTO}} puts the post's photo in the cover itself, so the faint watermark is left off", () => {
+  const post = { ...samplePost, cover: { ...samplePost.cover, photo: "castle" } };
+  const opts = { date: "", vol: 1 };
+  const hero = buildSlidesHtml(post, { ...opts, coverHtml: '<div style="background:url({{PHOTO}})"></div>' })[0];
+  assert.match(hero, /url\(data:image\/jpeg;base64,/);
+  assert.doesNotMatch(hero, /mix-blend-mode/);
+  const plain = buildSlidesHtml(post, { ...opts, coverHtml: "<h1>x</h1>" })[0];
+  assert.match(plain, /mix-blend-mode/);
+});
+
 test("photoReuseError refuses a photo an earlier post or the legacy rotation used", () => {
   assert.equal(photoReuseError("lib-study", ["tram-night"]), null);
   assert.match(photoReuseError("tram-night", ["tram-night"]), /前の投稿で使いました/);

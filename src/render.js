@@ -135,8 +135,13 @@ export function fillCover(html, { vol, date, page, total }) {
     });
 }
 
+// {{PHOTO}} lets the cover use its photo as the hero image; then the faint watermark is skipped.
 function coverPage(post, coverHtml, opts) {
-  return doc(fillCover(coverHtml, opts) + photoWatermark(post.cover.photo));
+  const key = post.cover.photo;
+  if (!coverHtml.includes("{{PHOTO}}")) return doc(fillCover(coverHtml, opts) + photoWatermark(key));
+  const src = asset(`photos/${key}.jpg`);
+  if (!src) throw new Error(`表紙の {{PHOTO}}：assets/photos/${key}.jpg がありません`);
+  return doc(fillCover(coverHtml.replaceAll("{{PHOTO}}", src), opts));
 }
 
 function pointPage(s, { page, total, index }) {
