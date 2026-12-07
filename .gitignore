@@ -7,3 +7,6 @@ work/
 circles/*
 !circles/_sample/
 circles/_sample/out/
+
+# 媒体資料は料金・インサイト実数・顔写真を含むのでローカルだけで持つ（公開リポジトリのため）
+media-kit/
