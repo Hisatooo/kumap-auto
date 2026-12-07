@@ -5,7 +5,7 @@ import { buildCaption, buildSiteHtml } from "./site.js";
 import { LEGACY_PHOTOS, buildSlidesHtml, fillCover, photoReuseError } from "./render.js";
 import { makeZip } from "./zip.js";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { htmlToText, parseFeed } from "./sources.js";
@@ -113,4 +113,11 @@ test("schema accepts the TRIVIA and FOOD categories for non-news posts", () => {
   for (const category of ["TRIVIA", "FOOD"]) {
     assert.equal(PostSchema.parse({ ...samplePost, category }).category, category);
   }
+});
+
+test("CircleSchema refuses a circle without photo consent", async () => {
+  const { CircleSchema } = await import("./circle.js");
+  const sample = JSON.parse(readFileSync(new URL("../circles/_sample/circle.json", import.meta.url), "utf8"));
+  assert.equal(CircleSchema.safeParse(sample).success, true);
+  assert.equal(CircleSchema.safeParse({ ...sample, consent: false }).success, false);
 });

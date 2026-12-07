@@ -2,3 +2,8 @@ node_modules/
 .env
 preview/
 work/
+
+# 団体からもらった写真・回答はリポジトリに入れない（見本だけ入れる）
+circles/*
+!circles/_sample/
+circles/_sample/out/

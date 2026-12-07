@@ -1,0 +1,37 @@
+{
+  "file_no": 1,
+  "name": "熊大写真部",
+  "genre": "写真・アート",
+  "catch": "カメラ未経験でも、すぐ撮れる",
+  "tags": ["初心者歓迎", "兼部OK", "週1回"],
+  "about": "熊本のまちや季節の景色を撮りに出かける写真サークルです。カメラはスマホでもOK。月に1回の撮影会と、年2回の写真展に向けて、ゆるく楽しく活動しています。",
+  "members": "42",
+  "frequency": "週1回",
+  "ratio": { "male": 45, "female": 55 },
+  "photos": {
+    "cover": "cover.jpg",
+    "gallery": [
+      { "file": "g1.jpg", "caption": "部室でセレクト会" },
+      { "file": "g2.jpg", "caption": "黒髪キャンパス撮影会" },
+      { "file": "g3.jpg", "caption": "桜町で街歩き" }
+    ]
+  },
+  "events": [
+    { "month": 4, "title": "新歓撮影会" },
+    { "month": 6, "title": "阿蘇日帰り合宿" },
+    { "month": 10, "title": "紫熊祭で写真展" },
+    { "month": 12, "title": "冬の夜景ツアー" },
+    { "month": 2, "title": "卒業生の撮影会" }
+  ],
+  "voice": { "text": "入るまでカメラを触ったこともなかったけど、先輩が全部教えてくれました。", "who": "文学部2年" },
+  "join": {
+    "days": "毎週水曜 18:00〜",
+    "place": "黒髪北キャンパス 部室",
+    "fee": "年会費 3,000円",
+    "target": "熊大生（学年不問）",
+    "shinkan": "4月は毎週水曜に見学OK。カメラも貸し出します"
+  },
+  "instagram": "kumadai_photo_sample",
+  "consent": true,
+  "sample": true
+}
