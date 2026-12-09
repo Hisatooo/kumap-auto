@@ -1,0 +1,19 @@
+<style>
+.cbg { inset:0; background:var(--bg); }
+.ph { left:0; top:0; width:1080px; height:760px; background:url({{PHOTO}}) 45% center/cover; filter:brightness(1.12) saturate(1.1); }
+.fade { left:0; top:0; width:1080px; height:760px; background:linear-gradient(rgba(27,27,27,.35), transparent 25%, transparent 70%, var(--bg) 100%); }
+.ttl { left:56px; top:690px; width:968px; height:420px; font-weight:900; font-size:170px; line-height:1.15; color:var(--ink); letter-spacing:-.05em; }
+.ttl s { text-decoration:none; position:relative; color:var(--red); }
+.ttl s::after { content:""; position:absolute; left:-4%; right:-4%; top:52%; height:14px; background:var(--ink); transform:rotate(-6deg); }
+</style>
+<div class="abs cbg"></div>
+<div class="abs ph"></div>
+<div class="abs fade"></div>
+<div class="abs icon" style="left:64px;top:100px;width:76px;height:76px;background-image:url({{asset:icon.png}});border-color:transparent"></div>
+<div class="abs logo" style="left:158px;top:110px;font-size:40px;color:var(--bg)">クマップ</div>
+<div class="abs" style="right:64px;top:110px"><span class="chip" style="background:var(--ink);border-color:var(--ink);color:var(--bg)">MONEY お金</span></div>
+<div class="abs label" style="right:64px;top:176px;color:var(--bg);background:rgba(27,27,27,.6);padding:4px 12px;font-size:26px">{{VOL}}</div>
+<div class="abs fit ttl">その<s>103万</s>、<br><span class="hl">もう古い。</span></div>
+<div class="abs fit" style="left:56px;top:1120px;width:640px;height:84px;font-size:26px;line-height:1.55;font-weight:700;color:var(--ink);opacity:.8">バイト代、結局いくらまで扶養のまま？<br>2026年分の「年収の壁」</div>
+<div class="abs" style="right:56px;top:1130px;background:var(--red);color:#fff;font-weight:900;font-size:30px;padding:14px 28px">答えは次へ →</div>
+<div class="abs label" style="left:56px;bottom:96px;color:var(--ink);font-size:24px;opacity:.6">@kumap_info</div>
