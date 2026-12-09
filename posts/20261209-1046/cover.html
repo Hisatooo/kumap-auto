@@ -1,0 +1,23 @@
+<style>
+.cbg { inset:0; background:var(--bg); }
+.ph { left:0; top:0; width:1080px; height:800px; background:url({{PHOTO}}) 55% 35%/cover; filter:contrast(1.08) saturate(1.15); }
+.fade { left:0; top:0; width:1080px; height:800px; background:linear-gradient(rgba(27,27,27,.4), transparent 28%, transparent 72%, var(--bg) 100%); }
+.stamp { right:60px; top:540px; width:250px; height:250px; border-radius:50%; background:var(--red); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(-8deg); box-shadow:0 10px 0 rgba(27,27,27,.25); }
+.stamp span { font-weight:900; font-size:30px; letter-spacing:.08em; }
+.stamp b { font-family:Arial,sans-serif; font-weight:900; font-size:66px; line-height:1.05; letter-spacing:-.02em; }
+.stamp i { font-style:normal; font-weight:900; font-size:30px; }
+.ttl { left:56px; top:800px; width:968px; height:310px; font-weight:900; font-size:140px; line-height:1.12; color:var(--ink); letter-spacing:-.05em; }
+.ttl em { font-style:normal; color:var(--red); }
+</style>
+<div class="abs cbg"></div>
+<div class="abs ph"></div>
+<div class="abs fade"></div>
+<div class="abs icon" style="left:64px;top:100px;width:76px;height:76px;background-image:url({{asset:icon.png}});border-color:transparent"></div>
+<div class="abs logo" style="left:158px;top:110px;font-size:40px;color:var(--bg)">クマップ</div>
+<div class="abs" style="right:64px;top:110px"><span class="chip" style="background:var(--ink);border-color:var(--ink);color:var(--bg)">MONEY お金</span></div>
+<div class="abs label" style="right:64px;top:176px;color:var(--bg);background:rgba(27,27,27,.75);padding:6px 14px;font-size:26px">{{VOL}}</div>
+<div class="abs stamp"><span>20歳から毎月</span><b>17,920</b><i>円</i></div>
+<div class="abs fit ttl">学生も<br><span class="hl"><em>年金</em>を払う？</span></div>
+<div class="abs fit" style="left:56px;top:1120px;width:640px;height:84px;font-size:26px;line-height:1.55;font-weight:700;color:var(--ink);opacity:.8">20歳になった熊大生へ。<br>払えないときの「学生納付特例」</div>
+<div class="abs" style="right:56px;top:1130px;background:var(--green);color:var(--bg);font-weight:900;font-size:30px;padding:14px 28px">答えは次へ →</div>
+<div class="abs label" style="left:56px;bottom:96px;color:var(--ink);font-size:24px;opacity:.6">@kumap_info</div>
