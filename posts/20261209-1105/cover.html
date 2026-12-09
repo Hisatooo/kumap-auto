@@ -1,0 +1,23 @@
+<style>
+.ph { inset:0; background:url({{PHOTO}}) 50% center/cover; filter:contrast(1.1) saturate(1.05); }
+.shade { inset:0; background:linear-gradient(rgba(27,27,27,.88) 0%, rgba(27,27,27,.55) 38%, rgba(27,27,27,.15) 60%, rgba(27,27,27,.75) 100%); }
+.ttl { left:56px; top:230px; width:968px; height:330px; font-weight:900; font-size:138px; line-height:1.14; color:var(--bg); letter-spacing:-.05em; }
+.ttl em { font-style:normal; color:var(--gold); }
+.lcd { left:120px; top:640px; width:840px; height:250px; background:#0f1a14; border:14px solid #2a2a2a; border-radius:22px; box-shadow:0 22px 50px rgba(0,0,0,.5), inset 0 0 40px rgba(0,0,0,.8); display:flex; align-items:center; justify-content:flex-end; padding:0 46px; gap:18px; }
+.lcd .y { font-family:Arial,sans-serif; font-weight:900; font-size:90px; color:#7dff9a; opacity:.85; }
+.lcd .d { font-family:"Courier New",monospace; font-weight:900; font-size:170px; letter-spacing:.06em; color:#7dff9a; text-shadow:0 0 22px rgba(125,255,154,.75); }
+.lcd .u { font-weight:900; font-size:80px; color:#7dff9a; }
+.lcdl { left:150px; top:612px; background:var(--red); color:#fff; font-weight:900; font-size:28px; padding:6px 18px; letter-spacing:.1em; }
+</style>
+<div class="abs ph"></div>
+<div class="abs shade"></div>
+<div class="abs icon" style="left:64px;top:100px;width:76px;height:76px;background-image:url({{asset:icon.png}});border-color:transparent"></div>
+<div class="abs logo" style="left:158px;top:110px;font-size:40px;color:var(--bg)">クマップ</div>
+<div class="abs" style="right:64px;top:110px"><span class="chip" style="background:var(--gold);border-color:var(--gold);color:var(--ink)">MONEY お金</span></div>
+<div class="abs label" style="right:64px;top:176px;color:var(--bg);font-size:26px">{{VOL}}</div>
+<div class="abs fit ttl">結局、<em>何円</em>まで<br>稼げるの？</div>
+<div class="abs lcd"><span class="y">¥</span><span class="d">???</span><span class="u">万</span></div>
+<div class="abs lcdl">扶養のまま、いくらまで</div>
+<div class="abs fit" style="left:56px;top:1110px;width:640px;height:84px;font-size:26px;line-height:1.55;font-weight:700;color:var(--bg);opacity:.9">バイト代と親の扶養。<br>2026年分の「年収の壁」</div>
+<div class="abs" style="right:56px;top:1120px;background:var(--red);color:#fff;font-weight:900;font-size:30px;padding:14px 28px">答えは次へ →</div>
+<div class="abs label" style="left:56px;bottom:96px;color:var(--bg);font-size:24px;opacity:.7">@kumap_info</div>
