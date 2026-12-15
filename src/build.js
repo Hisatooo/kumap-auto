@@ -63,6 +63,8 @@ async function main() {
   const coverHtml = await loadNewCover(postIds);
   const postId = jstStamp();
   const dir = `${POSTS_DIR}/${postId}`;
+  // ponytail: ids are per minute; a second build in the same minute used to overwrite the first post.
+  if (existsSync(dir)) throw new Error(`${dir} はもうあります（同じ分に2回 build した）。1分待ってからもう一度 build してください`);
   await mkdir(dir, { recursive: true });
 
   const date = `${postId.slice(0, 4)}.${postId.slice(4, 6)}.${postId.slice(6, 8)}`;
