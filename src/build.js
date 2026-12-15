@@ -81,7 +81,21 @@ async function main() {
   console.info(JSON.stringify({ postId, newImages: images }, null, 2));
 }
 
-main().catch((err) => {
+// `npm run build -- --redo <id>`: re-render an existing post after editing posts/<id>/post.json, keeping its VOL and date.
+async function redo(id) {
+  const dir = `${POSTS_DIR}/${id}`;
+  if (!POST_ID.test(id ?? "") || !existsSync(`${dir}/post.json`)) throw new Error(`投稿 ${id} が見つかりません（例: --redo 20261215-2204）`);
+  const post = PostSchema.parse(JSON.parse(await readFile(`${dir}/post.json`, "utf8")));
+  const coverHtml = await readFile(`${dir}/cover.html`, "utf8");
+  const ids = (await readdir(POSTS_DIR)).filter((d) => POST_ID.test(d)).sort();
+  const date = `${id.slice(0, 4)}.${id.slice(4, 6)}.${id.slice(6, 8)}`;
+  const images = await renderSlides(post, dir, { coverHtml, date, vol: ids.indexOf(id) + 1 });
+  await writeFile(`${dir}/caption.txt`, buildCaption(post) + "\n");
+  await writeSite();
+  console.info(JSON.stringify({ postId: id, newImages: images }, null, 2));
+}
+
+(process.argv[2] === "--redo" ? redo(process.argv[3]) : main()).catch((err) => {
   console.error(err.message);
   process.exit(1);
 });
