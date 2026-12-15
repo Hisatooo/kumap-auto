@@ -60,6 +60,10 @@ body { width:${SLIDE_WIDTH}px; height:${SLIDE_HEIGHT}px; font-family:"Noto Sans 
 .rank.top { background:var(--green); border-color:var(--green); color:var(--bg); padding:30px; } .rank.top .n { color:var(--gold); font-size:96px; }
 .rank.minor { border:none; border-bottom:2px solid var(--ink); margin:0; padding:22px 30px; } .rank.minor .n { color:var(--ink); font-size:52px; }
 .rank .name { font-weight:900; font-size:36px; } .rank .c { font-size:24px; margin-top:6px; }
+/* spot */
+.spot-row { display:flex; border-bottom:2px solid var(--ink); align-items:center; height:64px; }
+.spot-row .k { width:150px; padding-left:24px; color:var(--red); font-weight:900; font-size:24px; flex:none; }
+.spot-row .v { font-weight:700; font-size:28px; white-space:nowrap; overflow:hidden; }
 /* last page */
 body.dark { background:var(--green); color:var(--bg); }
 .cta { width:296px; height:150px; border:2px solid var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; font-weight:900; font-size:28px; }
@@ -197,6 +201,30 @@ function rankingPage(s, { page, total }) {
 ${footer(page, total)}`);
 }
 
+// One place per page. Without a photo the "pick" box takes the photo's space.
+function spotPage(s, { page, total, index }) {
+  if (s.photo && !s.photo_credit) throw new Error(`spot「${s.name}」: photo を使うときは photo_credit（出典・ライセンス）が必要です`);
+  const src = s.photo ? asset(`photos/${s.photo}.jpg`) : null;
+  if (s.photo && !src) throw new Error(`spot「${s.name}」: assets/photos/${s.photo}.jpg がありません`);
+  const pickTop = src ? 740 : 330;
+  const pickH = src ? 170 : 420;
+  const rowsTop = pickTop + pickH + 30;
+  const rows = s.details.map((d) => `<div class="spot-row"><div class="k">${esc(d.label)}</div><div class="v">${esc(d.value)}</div></div>`).join("");
+  const photo = src
+    ? `<img class="abs spot-photo" style="left:72px;top:320px;width:936px;height:390px;object-fit:cover;border:3px solid var(--ink)" src="${src}">
+<div class="abs" style="right:80px;top:676px;background:rgba(27,27,27,.7);color:#fff;font-size:16px;padding:4px 10px">写真：${esc(s.photo_credit)}</div>`
+    : "";
+  return doc(`${header(`<span style="color:var(--red)">●</span> PICK UP`)}
+<div class="abs num" style="left:64px;top:140px;font-size:150px">${String(index).padStart(2, "0")}</div>
+<div class="abs" style="left:270px;top:160px;display:flex;gap:12px"><span class="chip red" style="height:44px;line-height:40px;font-size:22px">${esc(s.area)}</span><span class="chip" style="height:44px;line-height:40px;font-size:22px">${esc(s.genre)}</span></div>
+<div class="abs title fit" style="left:270px;width:738px;top:216px;height:96px;font-size:72px;white-space:nowrap">${esc(s.name)}</div>
+${photo}
+<div class="abs box fit" style="left:72px;width:936px;top:${pickTop}px;height:${pickH}px;padding:${src ? "28px 40px" : "56px 60px"};font-size:${src ? 36 : 48}px;font-weight:900;line-height:1.6;color:var(--green)">${esc(s.pick)}</div>
+<div class="abs" style="left:72px;width:936px;top:${rowsTop}px;border-top:3px solid var(--ink)">${rows}</div>
+${!src && ASSETS.skyline ? `<img class="abs" style="left:0;bottom:80px;width:1080px" src="${ASSETS.skyline}">` : ""}
+${footer(page, total)}`);
+}
+
 function lastPage(post, { page, total }) {
   const svg = (d) => `<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${d}</svg>`;
   return doc(
@@ -219,7 +247,7 @@ ${ASSETS.leavesDarkR ? `<img class="abs" style="left:945px;top:405px" src="${ASS
   );
 }
 
-const SLIDE_RENDERERS = { point: pointPage, steps: stepsPage, info: infoPage, ranking: rankingPage };
+const SLIDE_RENDERERS = { point: pointPage, steps: stepsPage, info: infoPage, ranking: rankingPage, spot: spotPage };
 
 /**
  * @param {object} post validated PostSchema output
@@ -228,10 +256,10 @@ const SLIDE_RENDERERS = { point: pointPage, steps: stepsPage, info: infoPage, ra
  */
 export function buildSlidesHtml(post, { coverHtml, date, vol = 1 }) {
   const total = post.slides.length + 2;
-  let pointIndex = 0;
+  const counts = {}; // point and spot pages are numbered 01, 02… within their own type
   const middle = post.slides.map((s, i) => {
-    if (s.type === "point") pointIndex += 1;
-    return SLIDE_RENDERERS[s.type](s, { page: i + 2, total, index: pointIndex });
+    counts[s.type] = (counts[s.type] ?? 0) + 1;
+    return SLIDE_RENDERERS[s.type](s, { page: i + 2, total, index: counts[s.type] });
   });
   return [coverPage(post, coverHtml, { page: 1, total, date, vol }), ...middle, lastPage(post, { page: total, total })];
 }

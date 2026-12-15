@@ -50,6 +50,26 @@ const RankingSlide = z.object({
   note: z.string().describe("順位の根拠・出典"),
 });
 
+// 紹介系（飲食店まとめ・カフェ・勉強場所など）: 1ページに1軒。
+const SpotSlide = z.object({
+  type: z.literal("spot"),
+  name: z.string().describe("店名・場所の名前。18文字以内"),
+  genre: z.string().describe("ジャンル。例: 定食 / カフェ / ラーメン。12文字以内"),
+  area: z.string().describe("エリア。例: 黒髪 / 上通り。12文字以内"),
+  pick: z.string().describe("おすすめの点。公式情報で確かめたことだけ。60文字以内"),
+  details: z
+    .array(z.object({ label: z.string().describe("価格/営業/定休/住所 など2〜3文字"), value: z.string().describe("24文字以内") }))
+    .min(1)
+    .max(4)
+    .describe("確かめられた項目だけ。わからない項目は入れない"),
+  photo: z
+    .string()
+    .regex(/^[a-z0-9-]+$/, "英小文字・数字・ハイフンだけ")
+    .nullable()
+    .describe("assets/photos/<photo>.jpg。権利がはっきりした写真だけ。なければ null"),
+  photo_credit: z.string().nullable().describe("photo があるとき必須。例: Wikimedia Commons（CC BY-SA 4.0）"),
+});
+
 export const PostSchema = z.object({
   skip: z.boolean().describe("どの記事も熊大生に役立たない場合だけ true"),
   skip_reason: z.string(),
@@ -65,7 +85,7 @@ export const PostSchema = z.object({
       .regex(/^[a-z0-9-]+$/, "英小文字・数字・ハイフンだけ")
       .describe("表紙に透かす写真 assets/photos/<photo>.jpg。毎回新しく用意し、過去の投稿と同じ写真は使えない"),
   }),
-  slides: z.array(z.discriminatedUnion("type", [PointSlide, StepsSlide, InfoSlide, RankingSlide])).min(1).max(4),
+  slides: z.array(z.discriminatedUnion("type", [PointSlide, StepsSlide, InfoSlide, RankingSlide, SpotSlide])).min(1).max(4),
   caption: z.string().describe("Instagramキャプション本文。ハッシュタグは含めない"),
   hashtags: z.array(z.string()).max(10),
 });

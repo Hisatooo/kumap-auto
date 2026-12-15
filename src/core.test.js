@@ -121,3 +121,19 @@ test("CircleSchema refuses a circle without photo consent", async () => {
   assert.equal(CircleSchema.safeParse(sample).success, true);
   assert.equal(CircleSchema.safeParse({ ...sample, consent: false }).success, false);
 });
+
+test("spot pages introduce one place each, with only the checked details and the photo credit", () => {
+  const spot = { type: "spot", name: "定食 <くまだい>", genre: "定食", area: "黒髪", pick: "ご飯おかわり無料", details: [{ label: "価格", value: "700円〜" }], photo: null, photo_credit: null };
+  const post = PostSchema.parse({ ...samplePost, category: "FOOD", slides: [spot, { ...spot, name: "カフェ" }] });
+  const pages = buildSlidesHtml(post, { coverHtml: "<h1>x</h1>", date: "", vol: 1 });
+  assert.match(pages[1], /PICK UP/);
+  assert.match(pages[1], /定食 &lt;くまだい&gt;/);
+  assert.match(pages[1], />01</);
+  assert.match(pages[2], />02</);
+  assert.match(pages[1], /700円〜/);
+  assert.doesNotMatch(pages[1], /<img class="abs spot-photo"/);
+  const withPhoto = { ...post, slides: [{ ...spot, photo: "castle", photo_credit: "Wikimedia Commons（CC BY-SA 4.0）" }] };
+  assert.match(buildSlidesHtml(withPhoto, { coverHtml: "", date: "", vol: 1 })[1], /写真：Wikimedia Commons/);
+  const noCredit = { ...post, slides: [{ ...spot, photo: "castle" }] };
+  assert.throws(() => buildSlidesHtml(noCredit, { coverHtml: "", date: "", vol: 1 }), /photo_credit/);
+});
