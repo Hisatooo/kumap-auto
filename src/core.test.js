@@ -137,3 +137,19 @@ test("spot pages introduce one place each, with only the checked details and the
   const noCredit = { ...post, slides: [{ ...spot, photo: "castle" }] };
   assert.throws(() => buildSlidesHtml(noCredit, { coverHtml: "", date: "", vol: 1 }), /photo_credit/);
 });
+
+test("moment pages (special edition) lay one period over a full photo, with dates, credit and an optional note", () => {
+  const moment = {
+    type: "moment", label: "SUMMER", period: "7月〜8月", photo: "castle", photo_credit: "熊本城 / Wikimedia Commons（CC BY 4.0）",
+    items: [{ date: "7/28", title: "地震 <速報>", text: "一部の施設に被害" }], note: null,
+  };
+  const post = PostSchema.parse({ ...samplePost, slides: [moment, { ...moment, note: "よいお年を" }] });
+  const pages = buildSlidesHtml(post, { coverHtml: "", date: "", vol: 1 });
+  assert.match(pages[1], /SUMMER/);
+  assert.match(pages[1], /地震 &lt;速報&gt;/);
+  assert.match(pages[1], /写真：熊本城/);
+  assert.match(pages[1], /data:image\/jpeg/);
+  assert.doesNotMatch(pages[1], /よいお年を/);
+  assert.match(pages[2], /よいお年を/);
+  assert.throws(() => PostSchema.parse({ ...samplePost, slides: [{ ...moment, photo_credit: null }] }));
+});

@@ -70,6 +70,20 @@ const SpotSlide = z.object({
   photo_credit: z.string().nullable().describe("photo があるとき必須。例: Wikimedia Commons（CC BY-SA 4.0）"),
 });
 
+// スペシャル編（年末のまとめなど）: 写真を全面に敷き、1ページに1つの時期と出来事1〜2件。
+const MomentSlide = z.object({
+  type: z.literal("moment"),
+  label: z.string().describe("写真の上の英字ラベル。例: SUMMER / AUTUMN。12文字以内"),
+  period: z.string().describe("時期。例: 7月〜8月。8文字以内"),
+  photo: z.string().regex(/^[a-z0-9-]+$/, "英小文字・数字・ハイフンだけ").describe("assets/photos/<photo>.jpg。権利がはっきりした写真だけ"),
+  photo_credit: z.string().describe("何の写真か / 撮影者 / 出典（ライセンス）"),
+  items: z
+    .array(z.object({ date: z.string().describe("例: 7/28。8文字以内"), title: z.string().describe("16文字以内"), text: z.string().describe("44文字以内") }))
+    .min(1)
+    .max(2),
+  note: z.string().nullable().describe("ページ下の帯のひとこと。30文字以内。なければ null"),
+});
+
 export const PostSchema = z.object({
   skip: z.boolean().describe("どの記事も熊大生に役立たない場合だけ true"),
   skip_reason: z.string(),
@@ -85,7 +99,7 @@ export const PostSchema = z.object({
       .regex(/^[a-z0-9-]+$/, "英小文字・数字・ハイフンだけ")
       .describe("表紙に透かす写真 assets/photos/<photo>.jpg。毎回新しく用意し、過去の投稿と同じ写真は使えない"),
   }),
-  slides: z.array(z.discriminatedUnion("type", [PointSlide, StepsSlide, InfoSlide, RankingSlide, SpotSlide])).min(1).max(4),
+  slides: z.array(z.discriminatedUnion("type", [PointSlide, StepsSlide, InfoSlide, RankingSlide, SpotSlide, MomentSlide])).min(1).max(4),
   caption: z.string().describe("Instagramキャプション本文。ハッシュタグは含めない"),
   hashtags: z.array(z.string()).max(10),
 });

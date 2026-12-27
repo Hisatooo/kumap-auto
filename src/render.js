@@ -64,6 +64,12 @@ body { width:${SLIDE_WIDTH}px; height:${SLIDE_HEIGHT}px; font-family:"Noto Sans 
 .spot-row { display:flex; border-bottom:2px solid var(--ink); align-items:center; height:64px; }
 .spot-row .k { width:150px; padding-left:24px; color:var(--red); font-weight:900; font-size:24px; flex:none; }
 .spot-row .v { font-weight:700; font-size:28px; white-space:nowrap; overflow:hidden; }
+/* moment (special edition) */
+.mo-item { display:flex; gap:36px; align-items:flex-start; }
+.mo-item { flex-direction:column; gap:8px; }
+.mo-item .d { color:var(--red); font-family:Arial,sans-serif; font-weight:900; line-height:1; letter-spacing:-.02em; white-space:nowrap; }
+.mo-item .t { font-weight:900; line-height:1.2; color:var(--green); white-space:nowrap; }
+.mo-item .x { font-weight:700; line-height:1.5; }
 /* last page */
 body.dark { background:var(--green); color:var(--bg); }
 .cta { width:296px; height:150px; border:2px solid var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; font-weight:900; font-size:28px; }
@@ -225,6 +231,33 @@ ${!src && ASSETS.skyline ? `<img class="abs" style="left:0;bottom:80px;width:108
 ${footer(page, total)}`);
 }
 
+// Special edition: the photo fills the top, the period sits on it in a flat box, the events run below.
+function momentPage(s, { page, total }) {
+  const src = asset(`photos/${s.photo}.jpg`);
+  if (!src) throw new Error(`moment「${s.period}」: assets/photos/${s.photo}.jpg がありません`);
+  const gap = (1250 - 850) / s.items.length;
+  // ponytail: two sizes only — one event gets the whole lower half, two share it.
+  const [d, t, x] = s.items.length === 1 ? [64, 84, 40] : [40, 52, 30];
+  const items = s.items
+    .map(
+      (it, i) => `<div class="abs mo-item fit" style="left:72px;right:72px;top:${860 + i * gap}px;height:${gap - 16}px">
+<div class="d" style="font-size:${d}px">${esc(it.date)}</div>
+<div class="t" style="font-size:${t}px">${esc(it.title)}</div><div class="x" style="font-size:${x}px">${esc(it.text)}</div></div>`,
+    )
+    .join("");
+  return doc(`<img class="abs" style="left:0;top:0;width:1080px;height:820px;object-fit:cover" src="${src}">
+<div class="abs" style="left:48px;top:44px;background:var(--bg);padding:12px 20px 12px 12px;display:flex;align-items:center;gap:12px">
+<div class="icon" style="width:56px;height:56px;${iconStyle()}"></div><div class="logo" style="font-size:32px">クマップ</div></div>
+<div class="abs label" style="right:48px;top:58px;background:var(--gold);color:var(--ink);padding:10px 18px">SPECIAL 2026</div>
+<div class="abs" style="left:0;top:600px;background:var(--green);padding:22px 48px 26px 72px">
+<div class="label" style="color:var(--gold);font-size:28px">${esc(s.label)}</div>
+<div style="color:var(--bg);font-weight:900;font-size:104px;line-height:1.05;white-space:nowrap">${esc(s.period)}</div></div>
+<div class="abs" style="right:24px;top:784px;background:rgba(27,27,27,.7);color:#fff;font-size:16px;padding:4px 10px">写真：${esc(s.photo_credit)}</div>
+${items}
+${s.note ? `<div class="abs" style="left:72px;top:520px;background:var(--red);color:#fff;font-weight:900;font-size:34px;padding:12px 26px;white-space:nowrap">${esc(s.note)}</div>` : ""}
+${footer(page, total)}`);
+}
+
 function lastPage(post, { page, total }) {
   const svg = (d) => `<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${d}</svg>`;
   return doc(
@@ -247,7 +280,7 @@ ${ASSETS.leavesDarkR ? `<img class="abs" style="left:945px;top:405px" src="${ASS
   );
 }
 
-const SLIDE_RENDERERS = { point: pointPage, steps: stepsPage, info: infoPage, ranking: rankingPage, spot: spotPage };
+const SLIDE_RENDERERS = { point: pointPage, steps: stepsPage, info: infoPage, ranking: rankingPage, spot: spotPage, moment: momentPage };
 
 /**
  * @param {object} post validated PostSchema output
