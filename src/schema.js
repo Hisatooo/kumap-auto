@@ -75,13 +75,20 @@ const MomentSlide = z.object({
   type: z.literal("moment"),
   label: z.string().describe("写真の上の英字ラベル。例: SUMMER / AUTUMN。12文字以内"),
   period: z.string().describe("時期。例: 7月〜8月。8文字以内"),
-  photo: z.string().regex(/^[a-z0-9-]+$/, "英小文字・数字・ハイフンだけ").describe("assets/photos/<photo>.jpg。権利がはっきりした写真だけ"),
-  photo_credit: z.string().describe("何の写真か / 撮影者 / 出典（ライセンス）"),
   items: z
-    .array(z.object({ date: z.string().describe("例: 7/28。8文字以内"), title: z.string().describe("16文字以内"), text: z.string().describe("44文字以内") }))
+    .array(
+      z.object({
+        date: z.string().describe("例: 7/28。8文字以内"),
+        title: z.string().describe("16文字以内"),
+        text: z.string().describe("44文字以内"),
+        photo: z.string().regex(/^[a-z0-9-]+$/, "英小文字・数字・ハイフンだけ").describe("この出来事に関連する写真 assets/photos/<photo>.jpg。権利がはっきりしたものだけ"),
+        photo_credit: z.string().describe("何の写真か / 撮影者 / 出典（ライセンス）。イメージ写真ならそう書く"),
+      }),
+    )
     .min(1)
-    .max(2),
-  note: z.string().nullable().describe("ページ下の帯のひとこと。30文字以内。なければ null"),
+    .max(2)
+    .describe("出来事1〜2件。2件なら写真は左右に並ぶ"),
+  note: z.string().nullable().describe("写真の上の赤い帯のひとこと。30文字以内。なければ null"),
 });
 
 export const PostSchema = z.object({

@@ -138,18 +138,18 @@ test("spot pages introduce one place each, with only the checked details and the
   assert.throws(() => buildSlidesHtml(noCredit, { coverHtml: "", date: "", vol: 1 }), /photo_credit/);
 });
 
-test("moment pages (special edition) lay one period over a full photo, with dates, credit and an optional note", () => {
-  const moment = {
-    type: "moment", label: "SUMMER", period: "7月〜8月", photo: "castle", photo_credit: "熊本城 / Wikimedia Commons（CC BY 4.0）",
-    items: [{ date: "7/28", title: "地震 <速報>", text: "一部の施設に被害" }], note: null,
-  };
-  const post = PostSchema.parse({ ...samplePost, slides: [moment, { ...moment, note: "よいお年を" }] });
+test("moment pages (special edition) give each event its own photo and credit, with an optional note", () => {
+  const item = (title, photo) => ({ date: "7/28", title, text: "一部の施設に被害", photo, photo_credit: `${photo} / Wikimedia Commons（CC BY 4.0）` });
+  const moment = { type: "moment", label: "SUMMER", period: "7月〜8月", items: [item("地震 <速報>", "castle")], note: null };
+  const post = PostSchema.parse({ ...samplePost, slides: [moment, { ...moment, items: [item("A", "castle"), item("B", "tram")], note: "よいお年を" }] });
   const pages = buildSlidesHtml(post, { coverHtml: "", date: "", vol: 1 });
   assert.match(pages[1], /SUMMER/);
   assert.match(pages[1], /地震 &lt;速報&gt;/);
-  assert.match(pages[1], /写真：熊本城/);
-  assert.match(pages[1], /data:image\/jpeg/);
+  assert.match(pages[1], /写真：castle/);
   assert.doesNotMatch(pages[1], /よいお年を/);
+  assert.match(pages[2], /写真：castle/);
+  assert.match(pages[2], /写真：tram/);
+  assert.equal(pages[2].match(/data:image\/jpeg/g).length, 2);
   assert.match(pages[2], /よいお年を/);
-  assert.throws(() => PostSchema.parse({ ...samplePost, slides: [{ ...moment, photo_credit: null }] }));
+  assert.throws(() => PostSchema.parse({ ...samplePost, slides: [{ ...moment, items: [{ ...item("A", "castle"), photo_credit: null }] }] }));
 });

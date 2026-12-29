@@ -231,10 +231,20 @@ ${!src && ASSETS.skyline ? `<img class="abs" style="left:0;bottom:80px;width:108
 ${footer(page, total)}`);
 }
 
-// Special edition: the photo fills the top, the period sits on it in a flat box, the events run below.
+// Special edition: each event's own photo fills the top (two events split it left/right),
+// the period sits on it in a flat box, the events run below.
 function momentPage(s, { page, total }) {
-  const src = asset(`photos/${s.photo}.jpg`);
-  if (!src) throw new Error(`moment「${s.period}」: assets/photos/${s.photo}.jpg がありません`);
+  const w = 1080 / s.items.length;
+  const photos = s.items
+    .map((it, i) => {
+      const src = asset(`photos/${it.photo}.jpg`);
+      if (!src) throw new Error(`moment「${it.title}」: assets/photos/${it.photo}.jpg がありません`);
+      const tag = s.items.length > 1 ? `<div class="abs" style="left:${i * w + 24}px;top:140px;background:var(--red);color:#fff;font:900 34px Arial,sans-serif;padding:8px 18px">${esc(it.date)}</div>` : "";
+      return `<img class="abs" style="left:${i * w}px;top:0;width:${w}px;height:820px;object-fit:cover" src="${src}">${tag}
+<div class="abs" style="right:${(s.items.length - 1 - i) * w + 16}px;top:776px;max-width:${w - 32}px;background:rgba(27,27,27,.7);color:#fff;font-size:15px;line-height:1.35;padding:4px 10px;text-align:right">写真：${esc(it.photo_credit)}</div>`;
+    })
+    .join("");
+  const divider = s.items.length > 1 ? `<div class="abs" style="left:${w - 4}px;top:0;width:8px;height:820px;background:var(--bg)"></div>` : "";
   const gap = (1250 - 850) / s.items.length;
   // ponytail: two sizes only — one event gets the whole lower half, two share it.
   const [d, t, x] = s.items.length === 1 ? [64, 84, 40] : [40, 52, 30];
@@ -245,16 +255,15 @@ function momentPage(s, { page, total }) {
 <div class="t" style="font-size:${t}px">${esc(it.title)}</div><div class="x" style="font-size:${x}px">${esc(it.text)}</div></div>`,
     )
     .join("");
-  return doc(`<img class="abs" style="left:0;top:0;width:1080px;height:820px;object-fit:cover" src="${src}">
+  return doc(`${photos}${divider}
 <div class="abs" style="left:48px;top:44px;background:var(--bg);padding:12px 20px 12px 12px;display:flex;align-items:center;gap:12px">
 <div class="icon" style="width:56px;height:56px;${iconStyle()}"></div><div class="logo" style="font-size:32px">クマップ</div></div>
 <div class="abs label" style="right:48px;top:58px;background:var(--gold);color:var(--ink);padding:10px 18px">SPECIAL 2026</div>
-<div class="abs" style="left:0;top:600px;background:var(--green);padding:22px 48px 26px 72px">
+${s.note ? `<div class="abs" style="left:72px;top:500px;background:var(--red);color:#fff;font-weight:900;font-size:34px;padding:12px 26px;white-space:nowrap">${esc(s.note)}</div>` : ""}
+<div class="abs" style="left:0;top:590px;background:var(--green);padding:20px 44px 24px 72px">
 <div class="label" style="color:var(--gold);font-size:28px">${esc(s.label)}</div>
-<div style="color:var(--bg);font-weight:900;font-size:104px;line-height:1.05;white-space:nowrap">${esc(s.period)}</div></div>
-<div class="abs" style="right:24px;top:784px;background:rgba(27,27,27,.7);color:#fff;font-size:16px;padding:4px 10px">写真：${esc(s.photo_credit)}</div>
+<div style="color:var(--bg);font-weight:900;font-size:96px;line-height:1.05;white-space:nowrap">${esc(s.period)}</div></div>
 ${items}
-${s.note ? `<div class="abs" style="left:72px;top:520px;background:var(--red);color:#fff;font-weight:900;font-size:34px;padding:12px 26px;white-space:nowrap">${esc(s.note)}</div>` : ""}
 ${footer(page, total)}`);
 }
 

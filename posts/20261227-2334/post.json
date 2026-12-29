@@ -15,18 +15,20 @@
       "type": "moment",
       "label": "JUL–AUG",
       "period": "7月〜8月",
-      "photo": "kumadai-toko-kaikan",
-      "photo_credit": "熊本大学 学生会館（東光会館） / Chorinringo / Wikimedia Commons（CC BY-SA 4.0）",
       "items": [
         {
           "date": "7/28",
           "title": "令和8年熊本地震",
-          "text": "一部の施設や研究機器に被害。学生・教職員の人命被害は確認されず"
+          "text": "一部の施設や研究機器に被害。学生・教職員の人命被害は確認されず",
+          "photo": "castle-wall-2026-quake",
+          "photo_credit": "令和8年熊本地震で崩れた熊本城 西出丸の石垣 / Katorisi / Wikimedia Commons（CC BY-SA 4.0）"
         },
         {
           "date": "8/3",
           "title": "授業を再開",
-          "text": "施設の安全を確かめて再開。附属病院も通常の診療体制に"
+          "text": "施設の安全を確かめて再開。附属病院も通常の診療体制に",
+          "photo": "lecture-room",
+          "photo_credit": "講義室（イメージ・熊大ではありません） / Koichi Oda / Wikimedia Commons（CC BY-SA 2.0）"
         }
       ],
       "note": null
@@ -35,18 +37,20 @@
       "type": "moment",
       "label": "AUG–SEP",
       "period": "8月〜9月",
-      "photo": "kumadai-hq",
-      "photo_credit": "熊本大学 本部棟 / ハポニアラ / Wikimedia Commons（CC BY 4.0）",
       "items": [
         {
           "date": "8/28",
           "title": "AI教育が文科省選定",
-          "text": "情報融合学環のプログラムが「応用基礎レベルプラス」に"
+          "text": "情報融合学環のプログラムが「応用基礎レベルプラス」に",
+          "photo": "computer-classroom",
+          "photo_credit": "パソコン教室（イメージ・熊大ではありません） / Antonio Chaves / Wikimedia Commons（CC BY-SA 4.0）"
         },
         {
           "date": "9/30",
           "title": "次期学長候補者を選考",
-          "text": "現学長の任期満了（2027年3月31日）に伴う学長選考"
+          "text": "現学長の任期満了（2027年3月31日）に伴う学長選考",
+          "photo": "kumadai-hq",
+          "photo_credit": "熊本大学 本部棟 / ハポニアラ / Wikimedia Commons（CC BY 4.0）"
         }
       ],
       "note": null
@@ -55,13 +59,13 @@
       "type": "moment",
       "label": "NOV",
       "period": "11月",
-      "photo": "goko-2022",
-      "photo_credit": "五高記念館 / hyolee2 / Wikimedia Commons（CC BY-SA 4.0）",
       "items": [
         {
           "date": "11/1〜3",
           "title": "第十五回紫熊祭",
-          "text": "テーマは『Xceed the Vision』。頭文字のXとVでローマ数字の15"
+          "text": "テーマは『Xceed the Vision』。頭文字のXとVでローマ数字の15",
+          "photo": "goko-2022",
+          "photo_credit": "紫熊祭が開かれた熊本大学の五高記念館 / hyolee2 / Wikimedia Commons（CC BY-SA 4.0）"
         }
       ],
       "note": null
@@ -70,24 +74,26 @@
       "type": "moment",
       "label": "DEC",
       "period": "12月",
-      "photo": "kumadai-main-gate2",
-      "photo_credit": "熊本大学 正門 / ハポニアラ / Wikimedia Commons（CC BY 4.0）",
       "items": [
         {
           "date": "12/11",
           "title": "地震特別枠の申請締切",
-          "text": "被災した学生の後期授業料免除。申請は締め切られました"
+          "text": "被災した学生の後期授業料免除。申請は締め切られました",
+          "photo": "kumamoto-city-hall",
+          "photo_credit": "罹災証明書を発行する熊本市役所 / Wikimedia Commons（CC0）"
         },
         {
           "date": "12月",
           "title": "証明書コンビニ発行停止",
-          "text": "委託先で不正アクセスの可能性。熊大は漏えい対象外です"
+          "text": "委託先で不正アクセスの可能性。熊大は漏えい対象外です",
+          "photo": "conbini-multicopy",
+          "photo_credit": "コンビニのマルチコピー機 / Mr.ちゅらさん / Wikimedia Commons（CC BY-SA 4.0）"
         }
       ],
       "note": "2027年もクマップで。よいお年を！"
     }
   ],
-  "caption": "熊大の2026年、どれくらい覚えていますか？\n大晦日のスペシャル編として、今年の熊大の出来事を振り返ります。\n\n・7月28日：令和8年熊本地震が発生。大学の一部の施設や研究機器に被害が出ましたが、学生・教職員の人命に係る被害は確認されていません。\n・8月3日：施設の安全を確認し、授業を再開しました。\n・8月28日：情報融合学環の教育プログラムが、文部科学省の「数理・データサイエンス・AI教育プログラム（応用基礎レベル）プラス」に選定されました。\n・9月30日：現学長の任期満了（2027年3月31日）に伴い、次期学長候補者の選考が行われました。\n・11月1日〜3日：第十五回紫熊祭。テーマは『Xceed the Vision』でした。\n・12月11日：令和8年熊本地震で被災した学生の後期授業料免除（地震特別枠）の申請が締め切られました。\n・12月：証明書のコンビニ発行サービスが停止しています（熊大は漏えいの対象に含まれていません）。在学生は学内の発行機で無料で発行できます。\n\nクマップは今年、熊大生に役立つ情報を18本お届けしました。来年もよろしくお願いします。よいお年をお迎えください。\n保存して見返してください。\n\n出典：熊本大学 学長メッセージ（2026年7月29日・8月3日）、プレスリリース（2026年9月10日・9月25日）、熊本大学公式HP\n写真：熊本大学 正門・本部棟 / ハポニアラ（CC BY 4.0）、五高記念館 / hyolee2（CC BY-SA 4.0）、熊本大学 学生会館（東光会館） / Chorinringo（CC BY-SA 4.0）、いずれも Wikimedia Commons",
+  "caption": "熊大の2026年、どれくらい覚えていますか？\n大晦日のスペシャル編として、今年の熊大の出来事を振り返ります。\n\n・7月28日：令和8年熊本地震が発生。大学の一部の施設や研究機器に被害が出ましたが、学生・教職員の人命に係る被害は確認されていません。\n・8月3日：施設の安全を確認し、授業を再開しました。\n・8月28日：情報融合学環の教育プログラムが、文部科学省の「数理・データサイエンス・AI教育プログラム（応用基礎レベル）プラス」に選定されました。\n・9月30日：現学長の任期満了（2027年3月31日）に伴い、次期学長候補者の選考が行われました。\n・11月1日〜3日：第十五回紫熊祭。テーマは『Xceed the Vision』でした。\n・12月11日：令和8年熊本地震で被災した学生の後期授業料免除（地震特別枠）の申請が締め切られました。\n・12月：証明書のコンビニ発行サービスが停止しています（熊大は漏えいの対象に含まれていません）。在学生は学内の発行機で無料で発行できます。\n\nクマップは今年、熊大生に役立つ情報を18本お届けしました。来年もよろしくお願いします。よいお年をお迎えください。\n保存して見返してください。\n\n出典：熊本大学 学長メッセージ（2026年7月29日・8月3日）、プレスリリース（2026年9月10日・9月25日）、熊本大学公式HP\n写真（Wikimedia Commons）：崩れた熊本城 西出丸の石垣 / Katorisi（CC BY-SA 4.0）、講義室（イメージ） / Koichi Oda（CC BY-SA 2.0）、パソコン教室（イメージ） / Antonio Chaves（CC BY-SA 4.0）、熊本大学 正門・本部棟 / ハポニアラ（CC BY 4.0）、五高記念館 / hyolee2（CC BY-SA 4.0）、熊本大学 学生会館 / Chorinringo（CC BY-SA 4.0）、熊本市役所（CC0）、マルチコピー機 / Mr.ちゅらさん（CC BY-SA 4.0）",
   "hashtags": [
     "熊本大学",
     "熊大",
