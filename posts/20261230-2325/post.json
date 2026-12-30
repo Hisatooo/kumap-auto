@@ -1,0 +1,109 @@
+{
+  "skip": false,
+  "skip_reason": "",
+  "source_url": "https://www.kumamoto-u.ac.jp/daigakuseikatsu/kyoumu/yotei/index",
+  "source_title": "年間予定（2026年度 教養教育カレンダー・行事予定表）",
+  "source_name": "熊本大学 年間予定・教養教育カレンダー",
+  "category": "CAMPUS",
+  "cover": {
+    "title": "冬休み明け、\nいつから授業？",
+    "lead": "1月〜3月の熊大の予定を、先にまとめました",
+    "photo": "kumadai-hq-2021"
+  },
+  "slides": [
+    {
+      "type": "moment",
+      "label": "JAN",
+      "period": "1月 前半",
+      "items": [
+        {
+          "date": "1/8",
+          "title": "授業がスタート",
+          "text": "冬季休業は1/7(木)まで。8日(金)から教養教育の授業あり",
+          "photo": "kumadai-main-gate2",
+          "photo_credit": "熊本大学 正門 / ハポニアラ / Wikimedia Commons（CC BY 4.0）"
+        },
+        {
+          "date": "1/12",
+          "title": "補講日",
+          "text": "この日は補講だけ。ふだんの授業はありません",
+          "photo": "lecture-room",
+          "photo_credit": "講義室（イメージ・熊大ではありません） / Koichi Oda / Wikimedia Commons（CC BY-SA 2.0）"
+        }
+      ],
+      "note": null
+    },
+    {
+      "type": "moment",
+      "label": "JAN",
+      "period": "1月 中旬",
+      "items": [
+        {
+          "date": "1/15〜17",
+          "title": "共通テストで休講",
+          "text": "15日(金)は試験場の設営・下見で休講。16・17日が大学入学共通テスト",
+          "photo": "kumadai-univ-old",
+          "photo_credit": "熊本大学 本部棟 / Hykw-a4 / Wikimedia Commons（CC BY-SA 3.0）"
+        }
+      ],
+      "note": null
+    },
+    {
+      "type": "moment",
+      "label": "FEB",
+      "period": "2月",
+      "items": [
+        {
+          "date": "2/9",
+          "title": "後学期の最終日",
+          "text": "第4ターム・後学期は2/9(火)まで",
+          "photo": "gakkan-blue-sky",
+          "photo_credit": "熊本大学 学生会館 / Chorinringo / Wikimedia Commons（CC BY-SA 4.0）"
+        },
+        {
+          "date": "2/25・26",
+          "title": "前期日程の入試",
+          "text": "一般選抜（前期日程）が行われます",
+          "photo": "kumadai-main-gate",
+          "photo_credit": "熊本大学 正門・本部棟 / ハポニアラ / Wikimedia Commons（CC BY 4.0）"
+        }
+      ],
+      "note": null
+    },
+    {
+      "type": "moment",
+      "label": "MAR",
+      "period": "3月",
+      "items": [
+        {
+          "date": "3/12",
+          "title": "後期日程の入試",
+          "text": "一般選抜（後期日程）が行われます",
+          "photo": "kumadai-hq",
+          "photo_credit": "熊本大学 本部棟 / ハポニアラ / Wikimedia Commons（CC BY 4.0）"
+        },
+        {
+          "date": "3月下旬",
+          "title": "卒業式",
+          "text": "くわしい日にちは大学のお知らせで確認を",
+          "photo": "goko-2022",
+          "photo_credit": "熊本大学 五高記念館 / hyolee2 / Wikimedia Commons（CC BY-SA 4.0）"
+        }
+      ],
+      "note": "日程は変わることも。学部の予定も確認を"
+    }
+  ],
+  "caption": "冬休み明け、授業はいつから？\n年内最後のスペシャル編として、2027年1月〜3月の熊大の予定を先にまとめました。\n\n・12月25日〜1月7日：冬季休業\n・1月8日（金）：教養教育の授業がスタート\n・1月12日（火）：補講日（補講以外の授業はなし）\n・1月15日（金）：大学入学共通テストの試験場設営・下見のため休講\n・1月16日・17日：大学入学共通テスト\n・2月9日（火）：第4ターム・後学期の最終日\n・2月25日・26日：一般選抜（前期日程）\n・3月12日：一般選抜（後期日程）\n・3月下旬：卒業式\n\nこれは教養教育の予定です。専門教育は学部などによって異なる場合があります。また、状況により変更の可能性があります。所属学部の予定もあわせて確認してください。\n\n今年もクマップを見てくれてありがとうございました。よいお年を！\n保存して見返してください。\n\n出典：熊本大学「年間予定」「2026年度 教養教育カレンダー・行事予定表」\n写真（Wikimedia Commons）：熊本大学 本部棟 / hyolee2（CC BY-SA 4.0）、熊本大学 正門・本部棟 / ハポニアラ（CC BY 4.0）、講義室（イメージ） / Koichi Oda（CC BY-SA 2.0）、熊本大学 本部棟 / Hykw-a4（CC BY-SA 3.0）、熊本大学 学生会館 / Chorinringo（CC BY-SA 4.0）、五高記念館 / hyolee2（CC BY-SA 4.0）",
+  "hashtags": [
+    "熊本大学",
+    "熊大",
+    "熊大生",
+    "冬休み",
+    "共通テスト",
+    "後期試験",
+    "卒業式",
+    "大学生活",
+    "年末",
+    "クマップ"
+  ]
+}
