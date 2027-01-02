@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PostSchema } from "./schema.js";
 import { buildCaption, buildSiteHtml } from "./site.js";
-import { LEGACY_PHOTOS, buildSlidesHtml, fillCover, photoReuseError } from "./render.js";
+import { LEGACY_PHOTOS, buildSlidesHtml, fillCover, monthCells, photoReuseError } from "./render.js";
 import { makeZip } from "./zip.js";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -152,4 +152,11 @@ test("moment pages (special edition) give each event its own photo and credit, w
   assert.equal(pages[2].match(/data:image\/jpeg/g).length, 2);
   assert.match(pages[2], /よいお年を/);
   assert.throws(() => PostSchema.parse({ ...samplePost, slides: [{ ...moment, items: [{ ...item("A", "castle"), photo_credit: null }] }] }));
+});
+
+test("monthCells pads to the right weekday (Sunday first)", () => {
+  assert.equal(monthCells(2027, 1).indexOf(1), 5); // 2027-01-01 is a Friday
+  assert.equal(monthCells(2027, 8).indexOf(1), 0); // 2027-08-01 is a Sunday
+  assert.equal(monthCells(2027, 2).at(-1), 28);
+  assert.equal(monthCells(2028, 2).at(-1), 29);
 });

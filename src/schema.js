@@ -91,6 +91,32 @@ const MomentSlide = z.object({
   note: z.string().nullable().describe("写真の上の赤い帯のひとこと。30文字以内。なければ null"),
 });
 
+// 年間・月間の予定表: 上に季節の写真、下に大きな日付の行。無地の余白を残さない。
+const ScheduleSlide = z.object({
+  type: z.literal("schedule"),
+  period: z.string().describe("時期。例: 1月〜3月。8文字以内"),
+  status: z.string().describe("日付の確かさ。例: 発表済みの日程 / 日付は2026年の実績。16文字以内"),
+  theme: z.enum(["paper", "green", "red"]).describe("下地の色。ページごとに変える"),
+  photo: z.string().regex(/^[a-z0-9-]+$/, "英小文字・数字・ハイフンだけ").describe("季節の写真 assets/photos/<photo>.jpg。権利がはっきりしたものだけ"),
+  photo_position: z.string().regex(/^\d{1,3}% \d{1,3}%$/).default("50% 50%").describe("写真の見せる位置。例: 50% 30%"),
+  photo_credit: z.string().describe("何の写真か / 撮影者 / 出典（ライセンス）"),
+  rows: z
+    .array(z.object({ date: z.string().describe("例: 1/8 / 4月。5文字以内"), title: z.string().describe("16文字以内"), note: z.string().describe("補足。26文字以内") }))
+    .min(3)
+    .max(5),
+});
+
+const MONTH_DAY = z.string().regex(/^\d{1,2}\/\d{1,2}$/, "M/D の形");
+// 1年分のカレンダー。曜日は year から計算する。
+const CalendarSlide = z.object({
+  type: z.literal("calendar"),
+  year: z.number().int().min(2026).max(2100),
+  heading: z.string().describe("16文字以内"),
+  holidays: z.array(MONTH_DAY).describe("祝日（赤）。内閣府の一覧どおり"),
+  events: z.array(MONTH_DAY).describe("熊大の予定（緑）。発表済みの日だけ"),
+  note: z.string().describe("下の帯の説明。60文字以内"),
+});
+
 export const PostSchema = z.object({
   skip: z.boolean().describe("どの記事も熊大生に役立たない場合だけ true"),
   skip_reason: z.string(),
@@ -106,7 +132,7 @@ export const PostSchema = z.object({
       .regex(/^[a-z0-9-]+$/, "英小文字・数字・ハイフンだけ")
       .describe("表紙に透かす写真 assets/photos/<photo>.jpg。毎回新しく用意し、過去の投稿と同じ写真は使えない"),
   }),
-  slides: z.array(z.discriminatedUnion("type", [PointSlide, StepsSlide, InfoSlide, RankingSlide, SpotSlide, MomentSlide])).min(1).max(4),
+  slides: z.array(z.discriminatedUnion("type", [PointSlide, StepsSlide, InfoSlide, RankingSlide, SpotSlide, MomentSlide, ScheduleSlide, CalendarSlide])).min(1).max(4),
   caption: z.string().describe("Instagramキャプション本文。ハッシュタグは含めない"),
   hashtags: z.array(z.string()).max(10),
 });

@@ -289,7 +289,80 @@ ${ASSETS.leavesDarkR ? `<img class="abs" style="left:945px;top:405px" src="${ASS
   );
 }
 
-const SLIDE_RENDERERS = { point: pointPage, steps: stepsPage, info: infoPage, ranking: rankingPage, spot: spotPage, moment: momentPage };
+const SCHEDULE_THEMES = {
+  paper: { bg: "var(--bg)", fg: "var(--ink)", date: "var(--red)", line: "var(--ink)", band: "var(--red)" },
+  green: { bg: "var(--green)", fg: "var(--bg)", date: "var(--gold)", line: "#4a6a59", band: "var(--green)" },
+  red: { bg: "var(--red)", fg: "var(--bg)", date: "var(--gold)", line: "#dd7a7e", band: "var(--red)" },
+};
+const SCHEDULE_TOP = 520;
+const SCHEDULE_BOTTOM = 1254;
+
+function schedulePage(s, { page, total }) {
+  const src = asset(`photos/${s.photo}.jpg`);
+  if (!src) throw new Error(`schedule「${s.period}」: assets/photos/${s.photo}.jpg がありません`);
+  const t = SCHEDULE_THEMES[s.theme];
+  const h = Math.floor((SCHEDULE_BOTTOM - SCHEDULE_TOP) / s.rows.length); // rows always fill the page
+  const rows = s.rows
+    .map(
+      (r, i) => `<div class="abs" style="left:56px;right:56px;top:${SCHEDULE_TOP + i * h}px;height:${h}px;display:flex;align-items:center;${i ? `border-top:2px solid ${t.line}` : ""}">
+<div style="width:262px;flex:none;color:${t.date};font-weight:900;font-size:80px;line-height:1;letter-spacing:-.04em;white-space:nowrap">${esc(r.date)}</div>
+<div><div style="font-weight:900;font-size:44px;line-height:1.25;white-space:nowrap">${esc(r.title)}</div><div style="font-weight:700;font-size:28px;line-height:1.4;margin-top:4px;opacity:.85">${esc(r.note)}</div></div></div>`,
+    )
+    .join("");
+  return doc(`<div class="abs" style="inset:0;background:${t.bg}"></div>
+<div class="abs" style="left:0;top:0;width:1080px;height:500px;background:url(${src}) ${s.photo_position}/cover"></div>
+<div class="abs" style="left:48px;top:44px;background:var(--bg);padding:12px 20px 12px 12px;display:flex;align-items:center;gap:12px">
+<div class="icon" style="width:56px;height:56px;${iconStyle()}"></div><div class="logo" style="font-size:32px">クマップ</div></div>
+<div class="abs" style="right:0;top:0;background:rgba(27,27,27,.7);color:#fff;font-size:15px;padding:4px 10px">写真：${esc(s.photo_credit)}</div>
+<div class="abs" style="left:0;top:356px;height:146px;background:${t.band};color:#fff;padding:0 44px 0 56px;display:flex;align-items:center;font-weight:900;font-size:104px;letter-spacing:-.03em;white-space:nowrap">${esc(s.period)}</div>
+<div class="abs" style="right:0;top:430px;height:72px;background:var(--gold);color:var(--ink);padding:0 32px;display:flex;align-items:center;font-weight:900;font-size:30px;white-space:nowrap">${esc(s.status)}</div>
+<div style="color:${t.fg}">${rows}</div>
+<div class="abs" style="left:0;right:0;bottom:80px;border-top:2px solid ${t.line}"></div>
+${footer(page, total)}`);
+}
+
+/** Weeks of one month, Sunday first; 0 = empty cell. */
+export function monthCells(year, month) {
+  const lead = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+  const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return [...Array(lead).fill(0), ...Array.from({ length: days }, (_, i) => i + 1)];
+}
+
+function calendarPage(s, { page, total }) {
+  const cell = (month, day, i) => {
+    if (!day) return "<i></i>";
+    const key = `${month}/${day}`;
+    const style = s.events.includes(key)
+      ? "background:var(--green);color:#fff"
+      : s.holidays.includes(key)
+        ? "background:var(--red);color:#fff"
+        : i % 7 === 0
+          ? "color:var(--red)"
+          : "";
+    return `<i style="${style}">${day}</i>`;
+  };
+  const months = Array.from({ length: 12 }, (_, m) => m + 1)
+    .map(
+      (m) => `<div><div style="font-weight:900;font-size:32px;line-height:38px;color:var(--green)">${m}<span style="font-size:20px">月</span></div>
+<div class="days">${monthCells(s.year, m).map((d, i) => cell(m, d, i)).join("")}</div></div>`,
+    )
+    .join("");
+  const key = (color, label) => `<span style="display:flex;align-items:center;gap:10px"><b style="width:28px;height:28px;background:${color}"></b>${label}</span>`;
+  return doc(`<style>
+.days { display:grid; grid-template-columns:repeat(7,1fr); }
+.days i { font:700 22px/31px Arial,sans-serif; text-align:center; height:31px; }
+</style>
+<div class="abs" style="left:0;top:0;width:1080px;height:170px;background:var(--red)"></div>
+<div class="abs" style="left:48px;top:16px;color:var(--gold);font:900 132px/138px Arial,sans-serif;letter-spacing:-.05em">${s.year}</div>
+<div class="abs" style="left:390px;top:34px;color:#fff;font-weight:900;font-size:46px;line-height:1.2;white-space:nowrap">${esc(s.heading)}</div>
+<div class="abs" style="left:390px;top:104px;color:#fff;font-weight:700;font-size:24px;display:flex;gap:32px">
+<span style="display:flex;align-items:center;gap:10px"><b style="width:28px;height:28px;background:var(--red);border:3px solid #fff"></b>祝日</span>${key("var(--green)", "熊大の予定（発表済み）")}</div>
+<div class="abs" style="left:48px;top:186px;width:984px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:232px;column-gap:40px">${months}</div>
+<div class="abs" style="left:0;right:0;top:1128px;height:142px;background:var(--gold);color:var(--ink);padding:0 48px;display:flex;align-items:center;font-weight:900;font-size:30px;line-height:1.5">${esc(s.note)}</div>
+${footer(page, total)}`);
+}
+
+const SLIDE_RENDERERS = { point: pointPage, steps: stepsPage, info: infoPage, ranking: rankingPage, spot: spotPage, moment: momentPage, schedule: schedulePage, calendar: calendarPage };
 
 /**
  * @param {object} post validated PostSchema output
